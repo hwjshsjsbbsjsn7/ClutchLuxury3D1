@@ -1,0 +1,81 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement name="menu-root" class="menu-root">
+        <!-- Top Bar -->
+        <ui:VisualElement class="top-bar">
+            <ui:VisualElement class="brand-group">
+                <ui:Label text="CLUTCH LUXURY 3D" class="brand-title" />
+                <ui:Label text="NEXT-GEN URP • 60-120 FPS • VULKAN" class="brand-sub" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="quick-pills">
+                <ui:Button name="btn-cycle-weather" class="glass-pill">
+                    <ui:Label text="WATER/SKY:" class="pill-key" />
+                    <ui:Label name="lbl-weather" text="GoldenSunset" class="pill-val" />
+                </ui:Button>
+                <ui:Button name="btn-cycle-quality" class="glass-pill">
+                    <ui:Label text="GRAPHICS:" class="pill-key" />
+                    <ui:Label name="lbl-quality" text="High" class="pill-val accent" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Middle Camera Preset Strip -->
+        <ui:VisualElement class="camera-strip">
+            <ui:Button name="btn-cam-hero" text="360° Hero" class="cam-btn" />
+            <ui:Button name="btn-cam-rim" text="Rims &amp; Brakes" class="cam-btn" />
+            <ui:Button name="btn-cam-cockpit" text="3D Cockpit" class="cam-btn" />
+            <ui:Button name="btn-cam-rear" text="Exhaust &amp; Plate" class="cam-btn" />
+        </ui:VisualElement>
+
+        <!-- Bottom Showroom Dock -->
+        <ui:VisualElement class="bottom-dock">
+            <!-- Left: Vehicle Telemetry Card -->
+            <ui:VisualElement class="telemetry-card">
+                <ui:VisualElement class="car-nav-row">
+                    <ui:Button name="btn-car-prev" text="◀" class="nav-arrow" />
+                    <ui:VisualElement class="car-titles">
+                        <ui:Label name="car-class" text="AERODYNAMIC HYPERCAR" class="car-class" />
+                        <ui:Label name="car-title" text="هایپرکار آیرودینامیک V12" class="car-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-car-next" text="▶" class="nav-arrow" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="TOP SPEED" class="stat-name" />
+                    <ui:Label name="stat-speed-val" text="358 KM/H" class="stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-track">
+                    <ui:VisualElement name="bar-speed-fill" class="stat-fill" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="0-100 KM/H" class="stat-name" />
+                    <ui:Label name="stat-accel-val" text="2.4 s" class="stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-track">
+                    <ui:VisualElement name="bar-accel-fill" class="stat-fill accent-fill" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="stat-row">
+                    <ui:Label text="ENGINE POWER" class="stat-name" />
+                    <ui:Label name="stat-power-val" text="980 HP" class="stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-track">
+                    <ui:VisualElement name="bar-handling-fill" class="stat-fill emerald-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Right: Play Modes & Studio Garage Entry -->
+            <ui:VisualElement class="action-dock">
+                <ui:VisualElement class="mode-grid">
+                    <ui:Button name="btn-play-freeroam" text="رانندگی آزاد شهری" class="mode-btn primary-btn" />
+                    <ui:Button name="btn-open-garage" text="گاراژ تیونینگ ۳۶۰°" class="mode-btn garage-btn" />
+                    <ui:Button name="btn-play-drag" text="مسابقه درگ ۴۰۰ متر" class="mode-btn secondary-btn" />
+                    <ui:Button name="btn-play-drift" text="پیست دریفت و پارکور" class="mode-btn secondary-btn" />
+                    <ui:Button name="btn-play-online" text="دورهمی آنلاین چندنفره" class="mode-btn secondary-btn wide-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

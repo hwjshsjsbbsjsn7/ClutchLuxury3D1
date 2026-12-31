@@ -1,1 +1,225 @@
 
+.menu-root {
+    flex-grow: 1;
+    justify-content: space-between;
+    padding: 22px 28px;
+    background-color: rgba(5, 8, 16, 0.08);
+}
+
+.top-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-title {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: #f8fafc;
+    letter-spacing: 3px;
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: #38bdf8;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.quick-pills {
+    flex-direction: row;
+}
+
+.glass-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(12, 18, 30, 0.78);
+    border-color: rgba(255, 255, 255, 0.16);
+    border-width: 1px;
+    border-radius: 14px;
+    padding: 8px 14px;
+    margin-left: 10px;
+}
+
+.glass-pill:hover {
+    background-color: rgba(30, 41, 59, 0.9);
+    border-color: #38bdf8;
+}
+
+.pill-key {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-right: 6px;
+}
+
+.pill-val {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #f8fafc;
+}
+
+.accent {
+    color: #38bdf8;
+}
+
+.camera-strip {
+    flex-direction: row;
+    align-self: flex-start;
+    margin-top: auto;
+    margin-bottom: 12px;
+}
+
+.cam-btn {
+    background-color: rgba(10, 15, 26, 0.72);
+    border-color: rgba(255, 255, 255, 0.14);
+    border-width: 1px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 6px 12px;
+    margin-right: 8px;
+}
+
+.cam-btn:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.bottom-dock {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.telemetry-card {
+    width: 390px;
+    background-color: rgba(10, 15, 28, 0.84);
+    border-color: rgba(255, 255, 255, 0.14);
+    border-width: 1px;
+    border-radius: 22px;
+    padding: 18px 20px;
+}
+
+.car-nav-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.nav-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-width: 0;
+    color: #f8fafc;
+    font-size: 14px;
+}
+
+.nav-arrow:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+.car-titles {
+    align-items: center;
+}
+
+.car-class {
+    font-size: 10px;
+    color: #38bdf8;
+    letter-spacing: 1.5px;
+}
+
+.car-title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.stat-name {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.stat-value {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #f8fafc;
+}
+
+.stat-track {
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.stat-fill {
+    height: 100%;
+    width: 75%;
+    background-color: #38bdf8;
+    border-radius: 99px;
+    transition-property: width;
+    transition-duration: 0.35s;
+}
+
+.accent-fill {
+    background-color: #f59e0b;
+}
+
+.emerald-fill {
+    background-color: #10b981;
+}
+
+.action-dock {
+    width: 420px;
+}
+
+.mode-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.mode-btn {
+    width: 198px;
+    height: 54px;
+    border-radius: 16px;
+    border-width: 1px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background-color: #0ea5e9;
+    border-color: #7dd3fc;
+    color: #020617;
+}
+
+.garage-btn {
+    background-color: rgba(245, 158, 11, 0.92);
+    border-color: #fde68a;
+    color: #020617;
+}
+
+.secondary-btn {
+    background-color: rgba(15, 23, 42, 0.82);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+}
+
+.wide-btn {
+    width: 406px;
+}
