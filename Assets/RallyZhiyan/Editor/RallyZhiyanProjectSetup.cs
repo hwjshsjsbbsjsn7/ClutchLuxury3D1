@@ -1,4 +1,3 @@
-```csharp
 #if UNITY_EDITOR
 using System;
 using System.IO;
@@ -621,4 +620,3 @@ namespace RallyZhiyan.EditorTools
     }
 }
 #endif
-```
