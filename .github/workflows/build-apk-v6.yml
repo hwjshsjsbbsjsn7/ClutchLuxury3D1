@@ -47,7 +47,6 @@ jobs:
           buildName: ClutchLuxury3D_ARM64_Vulkan
           buildsPath: build
           androidExportType: ${{ github.event.inputs.build_format || 'androidPackage' }}
-          androidAppBundle: ${{ github.event.inputs.build_format == 'androidAppBundle' }}
           androidSymbolType: none
           customParameters: -buildTarget Android
 
