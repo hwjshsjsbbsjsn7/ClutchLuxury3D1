@@ -1,0 +1,59 @@
+name: Build Clutch Luxury 3D Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_format:
+        description: 'خروجی اندروید (androidPackage برای APK یا androidAppBundle برای AAB)'
+        required: true
+        default: 'androidPackage'
+        type: choice
+        options:
+          - androidPackage
+          - androidAppBundle
+  push:
+    branches:
+      - main
+
+jobs:
+  build-android-apk:
+    name: Build Android APK (ARM64 + Vulkan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Unity Android APK
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: auto
+          targetPlatform: Android
+          buildName: ClutchLuxury3D_ARM64_Vulkan
+          buildsPath: build
+          androidExportType: ${{ github.event.inputs.build_format || 'androidPackage' }}
+          androidAppBundle: ${{ github.event.inputs.build_format == 'androidAppBundle' }}
+          androidSymbolType: none
+          customParameters: -buildTarget Android
+
+      - name: Upload APK Artifact for Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClutchLuxury3D-Android-Build
+          path: build/Android
+          retention-days: 30
