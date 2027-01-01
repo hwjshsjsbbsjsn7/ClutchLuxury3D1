@@ -172,7 +172,13 @@ namespace RallyZhiyan.EditorTools
             urpAsset.supportsHDR = true;
             urpAsset.shadowDistance = 85f;
             urpAsset.shadowCascadeCount = 2;
-            urpAsset.mainLightShadowmapResolution = 2048;
+            var urpSo = new SerializedObject(urpAsset);
+            var shadowResProp = urpSo.FindProperty("m_MainLightShadowmapResolution");
+            if (shadowResProp != null)
+            {
+                shadowResProp.intValue = 2048;
+                urpSo.ApplyModifiedPropertiesWithoutUndo();
+            }
             urpAsset.msaaSampleCount = 2;
             AssetDatabase.CreateAsset(urpAsset, UrpAssetPath);
             AssetDatabase.SaveAssets();
