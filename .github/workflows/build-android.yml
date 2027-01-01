@@ -1,0 +1,48 @@
+name: Build Rally Zhiyan Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Rally Zhiyan Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-RallyZhiyan-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-RallyZhiyan-Android-
+
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: 2022.3.62f2
+          targetPlatform: Android
+          androidAppBundle: false
+          buildName: RallyZhiyan
+          buildsPath: build
+          buildMethod: RallyZhiyan.EditorTools.RallyZhiyanProjectSetup.RunHeadlessSetupAndBuild
+
+      - name: Upload Rally Zhiyan APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RallyZhiyan-Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+          retention-days: 30
