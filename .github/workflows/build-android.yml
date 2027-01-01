@@ -10,6 +10,7 @@ jobs:
   build-android:
     name: Build Rally Zhiyan Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -25,16 +26,16 @@ jobs:
             Library-RallyZhiyan-Android-
 
       - name: Build Android APK
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
-          unityVersion: 2022.3.62f2
+          unityVersion: auto
           targetPlatform: Android
-          androidAppBundle: false
+          androidExportType: androidPackage
+          androidSymbolType: none
           buildName: RallyZhiyan
           buildsPath: build
           buildMethod: RallyZhiyan.EditorTools.RallyZhiyanProjectSetup.RunHeadlessSetupAndBuild
