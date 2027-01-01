@@ -65,7 +65,7 @@ namespace RallyZhiyan.Core
         {
             AudioListener.volume = SoundEnabled ? 1f : 0f;
             QualitySettings.SetQualityLevel(HighQualityEnabled ? 2 : 0, true);
-            QualitySettings.shadows = ShadowsEnabled ? ShadowQuality.All : ShadowQuality.Disable;
+            QualitySettings.shadows = ShadowsEnabled ? UnityEngine.ShadowQuality.All : UnityEngine.ShadowQuality.Disable;
             RenderSettings.fog = FogEnabled;
 
             if (globalVolume != null && globalVolume.profile != null)
